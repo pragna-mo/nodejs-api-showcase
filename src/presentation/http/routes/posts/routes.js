@@ -23,8 +23,8 @@ function init({
       const postsList = await postsService.listUserPosts({
         userId: req.params.userId,
         publisher: req.query.publisher,
-        page: getDefaultPage(parseInt(req.query.page, 10)),
-        limit: getDefaultLimit(parseInt(req.query.limit, 10)),
+        page: getDefaultPage(Number.parseInt(req.query.page, 10)),
+        limit: getDefaultLimit(Number.parseInt(req.query.limit, 10)),
       });
       return res.send(postsList);
     }),
