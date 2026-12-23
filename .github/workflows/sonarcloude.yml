@@ -1,4 +1,4 @@
-```yaml
+yaml
 name: SonarCloud PR analysis
 
 on:
@@ -40,4 +40,3 @@ jobs:
             -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
             -Dsonar.qualitygate.wait=true
             -Dsonar.qualitygate.timeout=600
-```
