@@ -8,7 +8,7 @@ function getDefaultLimit(limit) {
   if (limit == null) {
     return DEFAULT_PAGINATION_LIMIT;
   }
-  if (isNaN(limit)) {
+  if (Number.isNaN(limit)) {
     return DEFAULT_PAGINATION_LIMIT;
   }
   if (Number(limit) > MAX_PAGINATION_LIMIT) {
@@ -21,7 +21,7 @@ function getDefaultPage(page) {
   if (page == null) {
     return DEFAULT_PAGINATION_PAGE;
   }
-  if (isNaN(page)) {
+  if (Number.isNaN(page)) {
     return DEFAULT_PAGINATION_PAGE;
   }
   return page;
