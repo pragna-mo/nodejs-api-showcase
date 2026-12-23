@@ -32,6 +32,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check JWT secret availability
+        shell: bash
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET_TEST }}
+        run: |
+          if [ -z "$JWT_SECRET" ]; then
+            echo "::error::JWT_SECRET is missing"
+            exit 1
+          fi
+          echo "JWT_SECRET is available"
+
       - name: Run tests
         run: npm run test
         env:
